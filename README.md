@@ -39,7 +39,11 @@
 
 ## 开源许可与致谢
 
-本项目使用 [MIT License](LICENSE)。
+Copyright (c) 2026 RainClass Pro Contributors
+
+RainClass Pro 采用 [GNU General Public License 第 3 版](LICENSE)（`GPL-3.0-only`），不含后续版本。你可以依照该许可使用、修改和再分发本项目。分发 APK 时，请按照许可要求向接收者提供对应源码。本项目不提供任何担保，具体条款见许可原文。
+
+[v0.6.5](https://github.com/S-Hyakuri/RainClass-Pro/blob/v0.6.5/LICENSE) 保留发布时的 MIT License。第三方代码的原始版权和许可声明继续保留。
 
 协议分析与答题引擎设计参考并致谢：
 - [RayMorTwinkle/YuketangStudio](https://github.com/RayMorTwinkle/YuketangStudio)

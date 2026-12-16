@@ -12,6 +12,10 @@ RainClass Pro 由 S-Hyakuri 独立开发和维护。项目方向、改动取舍�
 
 说明文字默认使用简体中文，专业术语优先保留英文原文。提交摘要建议采用 `fix: 修复课件加载失败后无法重试的问题` 这样的格式。
 
+## 贡献许可
+
+提交代码或文档时，请确认你有权将贡献按本项目的 [GPL-3.0-only](LICENSE) 许可提供。引入第三方内容时，请注明来源，保留原始版权与许可声明，并确认许可兼容性。
+
 ## 准备本地环境
 
 安装 Git、JDK 21 和 Android SDK。在 Android Studio 的 SDK Manager 安装 Android SDK Platform 37 和 Platform-Tools，命令行的 `JAVA_HOME` 与 IDE 的 Gradle JDK 都指向 JDK 21。应用的最低运行版本为 API 26，目标版本为 API 36。首次构建需要联网下载 Gradle 和依赖。
