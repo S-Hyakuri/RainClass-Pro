@@ -6,9 +6,9 @@ RainClass Pro 由 S-Hyakuri 独立开发和维护。项目方向、改动取舍�
 
 - **反馈问题**。在 [Issues](https://github.com/S-Hyakuri/RainClass-Pro/issues) 中说明应用版本、设备、Android 版本、复现步骤和预期结果。截图和日志请先脱敏。
 - **提出建议**。描述你在什么场景下遇到了什么困难。涉及较大功能或架构调整时，建议先和作者讨论，避免投入后才发现方向不合适。
-- **修改文档或代码**。有仓库访问权限且可以提交 Pull Request（PR）时，可从最新的 `dev` 创建分支，向 `dev` 提交 PR。小修复可以直接提 PR，无需先认领 Issue。请说明改动原因、验证结果和未验证的部分。
+- **修改文档或代码**。可先 Fork 仓库，从最新的 `dev` 创建分支，向上游的 `dev` 提交 Pull Request（PR）。小修复可以直接提 PR，无需先认领 Issue。请说明改动原因、验证结果和未验证的部分。
 
-项目目前为私有仓库，Issues 和 PR 的可用性取决于访问权限。外部贡献由作者审阅并决定是否合并。
+外部贡献由作者审阅并决定是否合并。
 
 说明文字默认使用简体中文，专业术语优先保留英文原文。提交摘要建议采用 `fix: 修复课件加载失败后无法重试的问题` 这样的格式。
 
@@ -26,7 +26,7 @@ RainClass Pro 由 S-Hyakuri 独立开发和维护。项目方向、改动取舍�
 
 安装 Git、JDK 21 和 Android SDK。在 Android Studio 的 SDK Manager 安装 Android SDK Platform 37 和 Platform-Tools，命令行的 `JAVA_HOME` 与 IDE 的 Gradle JDK 都指向 JDK 21。应用的最低运行版本为 API 26，目标版本为 API 36。首次构建需要联网下载 Gradle 和依赖。
 
-以下示例在 Windows PowerShell 中执行。有仓库读取权限时可直接克隆，已有工作副本可跳过此步。
+以下示例在 Windows PowerShell 中执行。已有工作副本可跳过此步。
 
 ```powershell
 git clone --branch dev https://github.com/S-Hyakuri/RainClass-Pro.git
