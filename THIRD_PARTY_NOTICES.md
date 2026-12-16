@@ -12,7 +12,7 @@ Git blob SHA-1 为 aedc0fd5ec0bc26d2f9cba3a73d90ce983c6a0cf。
 
 ## yuketang-helper-auto
 
-项目 README 将该项目列为参考来源。
+该项目为协议分析的参考来源。
 
 [上游许可](https://github.com/ZaytsevZY/yuketang-helper-auto/blob/main/LICENSE) · [本地完整副本](licenses/yuketang-helper-auto.txt)
 

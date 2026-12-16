@@ -62,10 +62,10 @@
 
 RainClass Pro 由 [S-Hyakuri](https://github.com/S-Hyakuri) 独立开发和维护。欢迎反馈问题、改进文档或提交代码。参与前可查阅[贡献指南](CONTRIBUTING.md)和[开发规范](docs/00-START-HERE.md)。
 
-## 许可与致谢
+## 许可
 
 本项目采用 [GNU GPL v3.0](LICENSE)（`GPL-3.0-only`）。分发 APK 时，请按许可要求向接收者提供对应源码。[v0.6.5](https://github.com/S-Hyakuri/RainClass-Pro/blob/v0.6.5/LICENSE) 保留发布时的 MIT License。
 
-感谢 [YuketangStudio](https://github.com/RayMorTwinkle/YuketangStudio) 和 [yuketang-helper-auto](https://github.com/ZaytsevZY/yuketang-helper-auto) 对协议分析与答题引擎设计的帮助。详见[第三方声明](THIRD_PARTY_NOTICES.md)。
+[第三方版权与许可](THIRD_PARTY_NOTICES.md)
 
 Copyright (c) 2026 RainClass Pro Contributors
