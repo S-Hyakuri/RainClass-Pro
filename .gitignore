@@ -1,0 +1,66 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+**/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.keystore
+*.jks
+*.apk
+*.aab
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+secrets.properties
+keystore.properties
+credentials.json
+*.pem
+*.key
+*.p12
+
+# Local logs and caches
+*.log
+*.hprof
+
+# Local signing, credentials and diagnostic captures
+key.properties
+signing.properties
+*.private.properties
+*.pfx
+*.pk8
+*.jceks
+*.bks
+*.p8
+*.har
+*.pcap
+*.pcapng
+cookies.txt
+cookies.json
+session.json
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Tool caches and local handoff copies
+.kotlin/
+node_modules/
+__pycache__/
+*.pyc
+Thumbs.db
+
+# 仅跟踪长期规范，其余开发资料留在本地
+/.local/
+/docs/*
+!/docs/00-START-HERE.md
+!/docs/MOTION-DESIGN-SPEC.md
+!/docs/standards/
+/docs/standards/*
+!/docs/standards/ENGINEERING.md
+!/docs/standards/DOCUMENTATION.md

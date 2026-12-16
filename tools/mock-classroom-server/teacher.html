@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RainClass Pro 0.3.0 · 模拟老师控制台</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #141c31;
+      --surface-2: #1c2742;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #eef3ff;
+      --muted: #93a4c7;
+      --primary: #4f7cff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top right, #1b2a52, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container { max-width: 1220px; margin: 0 auto; display: grid; gap: 16px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 20px;
+    }
+    h1 { margin: 0; font-size: 20px; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .pill.live { background: rgba(34,197,94,0.16); color: #86efac; border-color: rgba(34,197,94,0.35); }
+    .pill.off { background: rgba(239,68,68,0.16); color: #fca5a5; border-color: rgba(239,68,68,0.35); }
+    .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button {
+      cursor: pointer; border: 1px solid var(--border); border-radius: 12px;
+      padding: 9px 14px; font-size: 13px; font-weight: 600; color: var(--text);
+      background: var(--surface-2); transition: transform .08s, background .15s;
+    }
+    button:hover { background: #26365a; }
+    button:active { transform: scale(0.97); }
+    button.primary { background: var(--primary); border-color: transparent; }
+    button.primary:hover { background: #3e6bf4; }
+    button.success { background: rgba(34,197,94,0.2); border-color: rgba(34,197,94,0.45); color: #86efac; }
+    button.warn { background: rgba(245,158,11,0.2); border-color: rgba(245,158,11,0.45); color: #fde68a; }
+    button.danger { background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+    .slide-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .slide-btn {
+      text-align: left; padding: 10px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .slide-btn.active { border-color: var(--primary); background: rgba(79,124,255,0.2); }
+    .slide-btn .p { font-size: 11px; color: var(--muted); }
+    .slide-btn .t { font-size: 12px; font-weight: 600; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .quiz-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .quiz-card {
+      padding: 12px; border-radius: 12px; background: var(--surface-2);
+      border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;
+    }
+    .quiz-card .title { font-size: 13px; font-weight: 700; }
+    .quiz-card .desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    select, input[type="range"] {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 10px; font-size: 13px;
+    }
+    .fault-box { display: grid; gap: 10px; }
+    .fault-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 12px; border-radius: 12px; background: var(--surface-2);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    code {
+      background: rgba(15, 23, 42, 0.8); padding: 2px 6px; border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px;
+    }
+    .log-box {
+      max-height: 240px; overflow-y: auto; font-family: ui-monospace, Consolas, monospace;
+      font-size: 11.5px; line-height: 1.55; background: #0c1222; border-radius: 12px;
+      padding: 10px 12px; border: 1px solid var(--border);
+    }
+    .log-line { margin-bottom: 4px; }
+    .log-tag { color: #93c5fd; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>RainClass Pro 0.3.0 · 模拟老师控制台</h1>
+        <div class="sub">零依赖高保真长江雨课堂协议仿真台 — 支持真实 OkHttp WebSocket、全题型推题/补交、竞态与弱网故障注入</div>
+      </div>
+      <div class="badges">
+        <span id="lessonBadge" class="pill live">加载中…</span>
+        <span id="wsBadge" class="pill">在线学生端：0</span>
+        <span id="clockBadge" class="pill">时钟偏移：0s</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Left: Lesson & Slides + All-Type Quiz Launcher -->
+      <div style="display:grid; gap:16px;">
+        <div class="card">
+          <h2>
+            <span>1. 课堂开关与实时翻页（showpresentation）</span>
+            <span id="slideCounter" class="pill">第 1 / 8 页</span>
+          </h2>
+          <div class="row">
+            <button class="success" onclick="post('/teacher/api/lesson/start')">一键开课</button>
+            <button class="danger" onclick="post('/teacher/api/lesson/stop')">一键下课 (lessonfinished)</button>
+            <button onclick="stepSlide(-1)">← 上一页</button>
+            <button class="primary" onclick="stepSlide(1)">下一页 →</button>
+          </div>
+          <div id="slideGrid" class="slide-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>2. 全 6 题型随堂推题器（unlockproblem）</span>
+            <div class="row">
+              <label style="font-size:12px;color:var(--muted);">限时：</label>
+              <select id="limitSelect">
+                <option value="15">15 秒（快测超时补交）</option>
+                <option value="30">30 秒</option>
+                <option value="60" selected>60 秒</option>
+                <option value="0">不限时</option>
+              </select>
+              <label style="font-size:12px;color:#fde68a;display:flex;align-items:center;gap:4px;">
+                <input id="raceCheck" type="checkbox" /> 注入竞态 (pendingUnlocks)
+              </label>
+            </div>
+          </h2>
+          <div id="activeProbBar" style="margin-bottom:10px;font-size:12.5px;color:var(--muted);">当前无进行中题目</div>
+          <div class="row" style="margin-bottom:10px;">
+            <button class="success" onclick="post('/teacher/api/problem/extend', { extraSeconds: 15 })">延时 +15 秒 (extendtime)</button>
+            <button class="warn" onclick="post('/teacher/api/problem/expire-now')">立即超时但不收题 (测 retry)</button>
+            <button class="danger" onclick="post('/teacher/api/problem/finish')">结束收题 (problemfinished)</button>
+          </div>
+          <div id="quizGrid" class="quiz-grid"></div>
+        </div>
+      </div>
+
+      <!-- Right: Fault Injection + Protocol Log -->
+      <div style="display:grid; gap:16px; align-content:start;">
+        <div class="card">
+          <h2><span>3. 极端边界与故障注入面板</span></h2>
+          <div class="fault-box">
+            <div class="fault-row">
+              <div>
+                <div style="font-size:13px;font-weight:600;">📡 模拟教室弱网断连</div>
+                <div style="font-size:11.5px;color:var(--muted);">强行掐断所有 WS (1011)，验证指数退避自动重连</div>
+              </div>
+              <button class="danger" onclick="post('/teacher/api/fault/drop-ws')">立即踢断 WS</button>
+            </div>
+
+            <div class="fault-row">
+              <div style="flex:1;">
+                <div style="font-size:13px;font-weight:600;">⏱️ HTTP Date 服务端时钟偏移：<span id="clockValLabel">0s</span></div>
+                <div style="font-size:11.5px;color:var(--muted);">校验 ServerClockSynchronizer 校准与倒计时准确度</div>
+              </div>
+              <input id="clockSlider" type="range" min="-30" max="30" step="5" value="0"
+                     oninput="document.getElementById('clockValLabel').textContent = (this.value>=0?'+':'')+this.value+'s'"
+                     onchange="post('/teacher/api/fault/clock-offset', { offsetSeconds: Number(this.value) })" />
+            </div>
+
+            <div class="fault-row">
+              <div style="flex:1;">
+                <div style="font-size:13px;font-weight:600;">🐢 presentation/fetch 接口延迟：<span id="delayValLabel">0ms</span></div>
+                <div style="font-size:11.5px;color:var(--muted);">模拟慢网拉取课件，配合上方「注入竞态」验证不丢题</div>
+              </div>
+              <input id="delaySlider" type="range" min="0" max="4000" step="500" value="0"
+                     oninput="document.getElementById('delayValLabel').textContent = this.value+'ms'"
+                     onchange="post('/teacher/api/fault/fetch-delay', { delayMs: Number(this.value) })" />
+            </div>
+
+            <div class="fault-row">
+              <div>
+                <div style="font-size:13px;font-weight:600;">🔑 轮换 Set-Auth 令牌</div>
+                <div style="font-size:11.5px;color:var(--muted);">验证响应头 Set-Auth 自动刷新持久化</div>
+              </div>
+              <button onclick="post('/teacher/api/fault/rotate-auth')">轮换令牌</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>4. 实时事件流</span>
+            <span class="pill">自动每秒刷新</span>
+          </h2>
+          <div id="logBox" class="log-box"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom: Student Submission Inspector -->
+    <div class="card">
+      <h2>
+        <span>5. 学生端答卷接收监控（验证 /problem/answer 与 /problem/retry 真实请求体）</span>
+        <button onclick="post('/teacher/api/submissions/clear')">清空记录</button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>时间</th>
+            <th>命中端点</th>
+            <th>题目 ID</th>
+            <th>题型</th>
+            <th>Authorization</th>
+            <th>收到的 result JSON</th>
+          </tr>
+        </thead>
+        <tbody id="subBody">
+          <tr><td colspan="6" style="color:var(--muted);text-align:center;">暂无学生提交记录，请在手机端作答后查看</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let currentState = null;
+
+    async function post(url, body = {}) {
+      await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      await refreshState();
+    }
+
+    function stepSlide(delta) {
+      if (!currentState) return;
+      const next = Math.max(1, Math.min(currentState.totalSlides, currentState.currentSlideIndex + delta));
+      post('/teacher/api/slide/goto', { slideIndex: next });
+    }
+
+    function launchQuiz(problemId) {
+      const limitSeconds = Number(document.getElementById('limitSelect').value);
+      const injectRaceCondition = document.getElementById('raceCheck').checked;
+      post('/teacher/api/problem/unlock', { problemId, limitSeconds, injectRaceCondition });
+    }
+
+    function render(s) {
+      currentState = s;
+      const lb = document.getElementById('lessonBadge');
+      lb.textContent = s.lessonActive ? `授课中 · Lesson #${s.lessonId}` : '未开课（已下课）';
+      lb.className = 'pill ' + (s.lessonActive ? 'live' : 'off');
+      document.getElementById('wsBadge').textContent = `在线学生端 WS：${s.wsClientCount}`;
+      document.getElementById('clockBadge').textContent = `时钟偏移：${s.clockOffsetSeconds >= 0 ? '+' : ''}${s.clockOffsetSeconds}s`;
+      document.getElementById('slideCounter').textContent = `第 ${s.currentSlideIndex} / ${s.totalSlides} 页`;
+
+      const ap = s.activeProblem;
+      const bar = document.getElementById('activeProbBar');
+      if (!ap) {
+        bar.innerHTML = '当前无进行中题目 — 点击下方任意题型一键向手机推题';
+      } else {
+        const statusStr = ap.closed
+          ? '<span style="color:#fca5a5;">已结束收题</span>'
+          : (ap.remainingSeconds === null
+              ? '<span style="color:#86efac;">不限时作答中</span>'
+              : (ap.remainingSeconds > 0
+                  ? `<span style="color:#86efac;">倒计时 ${ap.remainingSeconds}s（正常提交）</span>`
+                  : '<span style="color:#fde68a;">已超时未收题（可测超时补交 retry！）</span>'));
+        bar.innerHTML = `当前活跃题：<code>${ap.problemId}</code>（第 ${ap.slideIndex} 页） · ${statusStr}`;
+      }
+
+      const sg = document.getElementById('slideGrid');
+      sg.innerHTML = s.slides.map(sl => `
+        <button class="slide-btn ${sl.index === s.currentSlideIndex ? 'active' : ''}" onclick="post('/teacher/api/slide/goto', { slideIndex: ${sl.index} })">
+          <div class="p">P${sl.index} ${sl.problem ? '· 含题目' : ''}</div>
+          <div class="t">${sl.title}</div>
+        </button>
+      `).join('');
+
+      const qg = document.getElementById('quizGrid');
+      if (!qg.dataset.built) {
+        qg.dataset.built = '1';
+        qg.innerHTML = s.slides.filter(sl => sl.problem).map(sl => `
+          <div class="quiz-card">
+            <div class="title">P${sl.index} · ${sl.title}</div>
+            <div class="desc">${sl.problem.body}</div>
+            <button class="primary" onclick="launchQuiz('${sl.problem.problemId}')">向手机推送本题</button>
+          </div>
+        `).join('');
+      }
+
+      const sb = document.getElementById('subBody');
+      if (!s.submissions.length) {
+        sb.innerHTML = '<tr><td colspan="6" style="color:var(--muted);text-align:center;">暂无学生提交记录，请在手机端作答后查看</td></tr>';
+      } else {
+        sb.innerHTML = s.submissions.map(sub => `
+          <tr>
+            <td>${sub.time}</td>
+            <td><span class="pill ${sub.viaRetry ? 'off' : 'live'}">${sub.viaRetry ? '超时补交 retry' : '正常提交 answer'}</span></td>
+            <td><code>${sub.problemId}</code></td>
+            <td>type=${sub.problemType}</td>
+            <td><code>${sub.hasAuth ? 'Bearer OK' : 'MISSING'}</code></td>
+            <td><code>${JSON.stringify(sub.result)}</code></td>
+          </tr>
+        `).join('');
+      }
+
+      const logBox = document.getElementById('logBox');
+      logBox.innerHTML = s.eventLog.map(e => `
+        <div class="log-line"><span style="color:#64748b;">[${e.time}]</span> <span class="log-tag">[${e.type}]</span> ${e.detail}</div>
+      `).join('');
+    }
+
+    async function refreshState() {
+      try {
+        const res = await fetch('/teacher/api/state');
+        const data = await res.json();
+        render(data);
+      } catch {}
+    }
+
+    refreshState();
+    setInterval(refreshState, 1000);
+  </script>
+</body>
+</html>
